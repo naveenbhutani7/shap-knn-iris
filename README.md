@@ -9,14 +9,16 @@ The notebook reproduces every number in the video. It uses a k-nearest neighbour
 | Step | What you see | Result |
 |---|---|---|
 | 1–2 | Iris data, KNN model, 105 training / 45 test flowers | 41 of 45 test flowers named correctly |
-| 3 | Our flower: 6.1 / 2.9 / 4.7 / 1.4 cm | 5 of 5 neighbours versicolor → 100 % |
-| 4 | Baseline: average of the model's answers for the 105 training flowers | 33.52 % (shown as 34 %) |
-| 5 | Mixed flowers: only our petal width known | 55.24 % |
-| 6 | All 24 orders → SHAP values | petal width 33.4, petal length 19.4, sepal width 9.0, sepal length 4.7 points |
-| 7 | Baseline + SHAP values = answer | 33.52 + 66.48 = 100 % |
+| 3 | Our flower (test flower 12): 6.7 / 2.5 / 5.8 / 1.8 cm | 4 of 5 neighbours virginica → 80 % |
+| 4 | Baseline: average of the model's answers for the 105 training flowers | 33.14 % (shown as 33 %) |
+| 5 | Mixed flowers: one training flower with our petal width, then all 105 | 80 % for the first one; average 42.67 % (shown as 43 %) |
+| 6 | Two petal measurements in both orders | width first +10 then +37; length first +9 then +38; both end at 80 % |
+| 6 | All 24 orders → SHAP values | petal length 26.5, petal width 25.4, sepal length 0.7, sepal width −5.8 points |
+| 7 | Baseline + SHAP values = answer | 33.14 + 46.86 = 80 % |
 | 8 | All 45 test flowers | petals 76 % of the average SHAP value size |
-| 9 | Drift of one standard deviation | petal width: 17 of 45 answers change; sepal length: 2 |
+| 9 | Simulated 30 days, one measurement drifts by about 0.8 cm | petal width: accuracy 90 % → 72 %; sepal length: no fall |
 | 10 | Correlation, one-measurement models | 0.96; 42 of 45 correct with either petal measurement alone |
+| 10 | Mixed flowers that cannot exist | 35 of 105 have a setosa petal length with our petal width |
 
 ## Run it
 
