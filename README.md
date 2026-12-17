@@ -1,6 +1,8 @@
-# SHAP explained with one flower: step by step
+# SHAP (Shapley values) explained with one flower: step by step
 
-Companion code for the video **"SHAP Explained with One Flower"** ([video link: to be added]).
+Companion code for the video **[SHAP Explained with One Flower: Which Variable Contributes Most? | Shapley Values, Explainable AI](https://youtu.be/vLHYFm_UZBw)**.
+
+SHAP values are Shapley values from game theory: each measurement gets its average contribution over all orders in which the measurements can be revealed.
 
 The notebook reproduces every number in the video. It uses a k-nearest neighbours model (k = 5) on the Iris dataset and computes SHAP values **by hand**: it reveals the four measurements in all 24 orders and averages the changes. No `shap` library is needed.
 
